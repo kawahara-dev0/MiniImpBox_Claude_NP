@@ -1,0 +1,55 @@
+<p class="mb-6">
+  <%= link_to "← Back to list", admin_suggestions_path,
+        class: "text-sm text-blue-600 hover:underline" %>
+</p>
+
+<div class="max-w-2xl">
+  <div class="flex items-center gap-3 mb-6">
+    <h2 class="text-2xl font-semibold text-gray-800"><%= @suggestion.title %></h2>
+    <%= render "status_badge", status: @suggestion.status %>
+  </div>
+
+  <dl class="space-y-4 mb-8">
+    <div>
+      <dt class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Submitted by</dt>
+      <dd class="text-gray-800"><%= @suggestion.display_name %></dd>
+    </div>
+
+    <div>
+      <dt class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Contact</dt>
+      <dd class="text-gray-800"><%= @suggestion.submitter_contact.presence || "—" %></dd>
+    </div>
+
+    <div>
+      <dt class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Submitted at</dt>
+      <dd class="text-gray-800"><%= @suggestion.created_at.strftime("%Y-%m-%d %H:%M") %></dd>
+    </div>
+
+    <div>
+      <dt class="text-xs font-medium text-gray-500 uppercase tracking-wide mb-1">Idea</dt>
+      <dd class="text-gray-800 whitespace-pre-wrap"><%= @suggestion.body %></dd>
+    </div>
+  </dl>
+
+  <div class="border-t border-gray-200 pt-6">
+    <h3 class="text-sm font-semibold text-gray-700 mb-3">Change Status</h3>
+
+    <%= form_with url: admin_suggestion_path(@suggestion), method: :patch, scope: :suggestion, class: "flex items-center gap-3" do |f| %>
+      <%= f.select :status,
+            Suggestion::STATUSES.map { |s| [s.capitalize, s] },
+            { selected: @suggestion.status },
+            class: "px-3 py-2 border border-gray-300 rounded-md text-sm
+                    focus:outline-none focus:ring-2 focus:ring-blue-500" %>
+      <%= f.submit "Update Status",
+            class: "px-4 py-2 bg-blue-600 text-white text-sm font-medium rounded-md
+                    hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500
+                    cursor-pointer" %>
+    <% end %>
+
+    <% if @suggestion.errors.any? %>
+      <div class="mt-3 text-sm text-red-600">
+        <%= @suggestion.errors.full_messages.first %>
+      </div>
+    <% end %>
+  </div>
+</div>

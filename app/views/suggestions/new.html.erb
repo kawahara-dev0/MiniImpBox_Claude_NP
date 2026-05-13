@@ -1,0 +1,70 @@
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">Share Your Idea</h2>
+
+<% if @suggestion.errors.any? %>
+  <div class="mb-6 p-4 bg-red-50 border border-red-200 rounded-md">
+    <h3 class="text-sm font-medium text-red-800 mb-2">
+      Please fix the following (<%= pluralize(@suggestion.errors.count, "error") %>):
+    </h3>
+    <ul class="list-disc list-inside text-sm text-red-700 space-y-1">
+      <% @suggestion.errors.full_messages.each do |msg| %>
+        <li><%= msg %></li>
+      <% end %>
+    </ul>
+  </div>
+<% end %>
+
+<%= form_with model: @suggestion, url: suggestions_path, class: "space-y-5" do |f| %>
+
+  <div>
+    <%= f.label :title, class: "block text-sm font-medium text-gray-700 mb-1" do %>
+      Title <span class="text-red-500">*</span>
+    <% end %>
+    <%= f.text_field :title,
+          maxlength: 100,
+          class: "w-full px-3 py-2 border border-gray-300 rounded-md text-sm shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                  #{"border-red-400" if @suggestion.errors[:title].any?}" %>
+  </div>
+
+  <div>
+    <%= f.label :body, class: "block text-sm font-medium text-gray-700 mb-1" do %>
+      Your Idea <span class="text-red-500">*</span>
+    <% end %>
+    <%= f.text_area :body,
+          maxlength: 2000,
+          rows: 7,
+          class: "w-full px-3 py-2 border border-gray-300 rounded-md text-sm shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500
+                  resize-y #{"border-red-400" if @suggestion.errors[:body].any?}" %>
+  </div>
+
+  <div>
+    <%= f.label :submitter_name, class: "block text-sm font-medium text-gray-700 mb-1" do %>
+      Your Name <span class="text-xs text-gray-400 font-normal">(optional)</span>
+    <% end %>
+    <%= f.text_field :submitter_name,
+          maxlength: 50,
+          placeholder: "Leave blank to post anonymously",
+          class: "w-full px-3 py-2 border border-gray-300 rounded-md text-sm shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <div>
+    <%= f.label :submitter_contact, class: "block text-sm font-medium text-gray-700 mb-1" do %>
+      Contact <span class="text-xs text-gray-400 font-normal">(optional)</span>
+    <% end %>
+    <%= f.text_field :submitter_contact,
+          maxlength: 200,
+          placeholder: "Email or any contact info",
+          class: "w-full px-3 py-2 border border-gray-300 rounded-md text-sm shadow-sm
+                  focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500" %>
+  </div>
+
+  <div class="pt-2">
+    <%= f.submit "Submit Suggestion",
+          class: "px-5 py-2 bg-blue-600 text-white text-sm font-medium rounded-md
+                  hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-blue-500
+                  cursor-pointer" %>
+  </div>
+
+<% end %>

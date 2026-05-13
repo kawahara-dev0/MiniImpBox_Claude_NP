@@ -1,0 +1,44 @@
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# Bundler
+/.bundle
+/vendor/bundle
+
+# Logs and temp
+/log/*
+/tmp/*
+!/log/.keep
+!/tmp/.keep
+/tmp/pids/*
+!/tmp/pids/.keep
+
+# Assets
+/public/assets
+/app/assets/builds/*
+!/app/assets/builds/.keep
+/node_modules/
+
+# Storage
+/storage/*
+!/storage/.keep
+/tmp/storage/*
+!/tmp/storage/.keep
+
+# Credentials
+/config/master.key
+/config/credentials/*.key
+
+# Database
+*.sqlite3
+
+# macOS
+.DS_Store
+
+# Editor
+.idea/
+.vscode/
+*.swp
+*.swo

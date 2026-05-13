@@ -1,0 +1,37 @@
+<h2 class="text-2xl font-semibold text-gray-800 mb-6">Suggestions</h2>
+
+<% if @suggestions.empty? %>
+  <p class="text-gray-500 text-sm">No suggestions yet.</p>
+<% else %>
+  <div class="overflow-x-auto">
+    <table class="w-full text-sm text-left">
+      <thead>
+        <tr class="border-b border-gray-200 text-gray-500 text-xs uppercase tracking-wide">
+          <th class="py-2 pr-4 font-medium">#</th>
+          <th class="py-2 pr-4 font-medium">Title</th>
+          <th class="py-2 pr-4 font-medium">Submitted by</th>
+          <th class="py-2 pr-4 font-medium">Submitted at</th>
+          <th class="py-2 font-medium">Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <% @suggestions.each do |s| %>
+          <tr class="border-b border-gray-100 hover:bg-gray-50">
+            <td class="py-3 pr-4 text-gray-400"><%= s.id %></td>
+            <td class="py-3 pr-4">
+              <%= link_to s.title, admin_suggestion_path(s),
+                    class: "text-blue-600 hover:underline font-medium" %>
+            </td>
+            <td class="py-3 pr-4 text-gray-600"><%= s.display_name %></td>
+            <td class="py-3 pr-4 text-gray-500"><%= s.created_at.strftime("%Y-%m-%d %H:%M") %></td>
+            <td class="py-3"><%= render "status_badge", status: s.status %></td>
+          </tr>
+        <% end %>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mt-6 flex justify-center text-sm">
+    <%== pagy_nav(@pagy) %>
+  </div>
+<% end %>
