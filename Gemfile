@@ -9,7 +9,7 @@ gem "turbo-rails"
 gem "stimulus-rails"
 gem "tailwindcss-rails"
 gem "bcrypt", "~> 3.1"
-gem "pagy", "~> 9.0"
+gem "pagy", "~> 43.5"
 gem "tzinfo-data", platforms: %i[ windows jruby ]
 gem "bootsnap", require: false
 
